@@ -1,0 +1,18 @@
+[
+  {
+    "heading": "1.3 Catalytic Performance Evaluation",
+    "comment": "【图号交叉引用建议】本节正文中句子“The photothermal DRM performance was evaluated in a self-built reaction system (Figure 4c, left).”的图号明显不匹配。根据后文 Fig. 4 caption，Figure 4c 对应的是“different WHSV values 下的产率与 H₂/CO ratio”，并不是反应装置图。建议将该处图号改为真正对应装置照片/示意图的图号；如果装置图当前并未单独编号，建议补充一幅实验装置图并重新编号后再交叉引用。\n\n可直接替换为：The photothermal DRM performance was evaluated in a self-built reaction system (Figure X, left).\n其中 Figure X 请替换为反应装置实际所在图号。"
+  },
+  {
+    "heading": "2.3.1 Effect of preparation method on DRM performance",
+    "comment": "【图号交叉引用建议】本节首段中“As shown in Figure 4a”与上下文不符。根据文末 Fig. 3 caption，本段讨论的是不同催化剂之间的性能对比、动力学与稳定性，首句对应应为 Fig. 3a（不同催化剂的 H₂/CO 产率与 H₂/CO 比），而不是 Fig. 4a。\n\n建议改为：As shown in Figure 3a, Ni/CeO₂-SP delivered a higher syngas production rate...\n\n同时建议顺手复查本节内其余交叉引用是否均与 Fig. 3 的子图一致（目前 Figure 3e、Figure 3g、Figures 3b and 3c 看起来是匹配的）。"
+  },
+  {
+    "heading": "2.3.2 Effect of reaction conditions on photothermal DRM performance",
+    "comment": "【图号交叉引用建议】本节存在两处连续错引：\n1) “As shown in Figure 5d” 应为 Figure 4d，因为 Fig. 4 caption 中 (d) 对应的是 light-to-fuel efficiency as a function of light intensity；Fig. 5 并没有 d 子图。\n2) “As shown in Figures 5c and 5f” 应为 Figures 4c and 4f，因为本段讨论的是 WHSV 对产率、H₂/CO ratio 与 light-to-fuel efficiency 的影响，而这些内容在 Fig. 4c 和 Fig. 4f 中。\n\n建议分别改为：\n- As shown in Figure 4d, the light-to-fuel efficiency remains at a relatively high level...\n- As shown in Figures 4c and 4f, increasing WHSV gradually enhances the H₂ and CO production rates per unit catalyst mass, while the light-to-fuel efficiency increases accordingly; however, the H₂/CO ratio decreases.\n\n这一节建议整体复查一次，避免把“reaction conditions”部分与 Fig. 5（support/Ni loading）混用。"
+  },
+  {
+    "heading": "2.3.4 Deactivation behavior and coke analysis",
+    "comment": "【图号交叉引用建议】本节正文连续写到 Figure 7a、Figure 7b、Figure 7c，但文末实际对应的图注为 Fig. 6（post-reaction characterization）。因此本节图号整体后移了一位。\n\n建议统一改为：\n- As shown in Figure 6a, ...\n- XRD patterns of the spent catalysts (Figure 6b) ...\n- Ni 2p XPS spectra (Figure 6c) ...\n\n这是整节范围的系统性交叉引用错误，建议一次性全改，避免漏改。"
+  }
+]
