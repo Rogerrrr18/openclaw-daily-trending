@@ -1,0 +1,9 @@
+{
+  "from_email": "1445651048@qq.com",
+  "to_email": "arwenkk1996@gmail.com",
+  "smtp_host": "smtp.qq.com",
+  "smtp_port": 587,
+  "smtp_security": "starttls",
+  "smtp_username": "1445651048@qq.com",
+  "smtp_password": "mcvexncaytglbaef"
+}

@@ -1,30 +1,33 @@
-## [ERR-20260306-001] openclaw-cron-run-exec-failure
+## [ERR-20260324-001] qq_smtp_tls_handshake
 
-**Logged**: 2026-03-06T14:43:57+08:00
-**Priority**: medium
+**Logged**: 2026-03-24T08:55:00+08:00
+**Priority**: high
 **Status**: pending
 **Area**: infra
 
 ### Summary
-Scheduled reminder execution reported `Exec failed (delta-oc, code 1)` while trying to run the cron-triggered workflow.
+QQ SMTP connections from this Windows host reach ports 465/587 but fail during TLS/session setup before authentication succeeds.
 
 ### Error
 ```
-Exec failed (delta-oc, code 1)
+Python smtplib over SMTP_SSL(465): ssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol
+Python smtplib over STARTTLS(587): smtplib.SMTPServerDisconnected: Connection unexpectedly closed
+PowerShell/.NET SmtpClient(587): System.IO.IOException: Unable to read data from the transport connection: net_io_connectionclosed
+curl smtps://smtp.qq.com:465: schannel: failed to receive handshake, SSL/TLS connection failed
 ```
 
 ### Context
-- Operation attempted: run scheduled reminder job for daily OpenClaw Top3 internet/social-media research output.
-- Trigger type: cron-event scheduled reminder.
-- Constraints: reminder should be handled internally and not relayed unless requested.
+- Operation attempted: send QQ Mail SMTP test message from workspace automation
+- Sender: 1445651048@qq.com
+- Host: Windows 10 / OpenClaw workspace
+- Ports 465 and 587 both report reachable via Test-NetConnection
+- Failure occurs before successful AUTH / message submission
 
 ### Suggested Fix
-- Avoid relying on long-running foreground `exec` for cron-run validation.
-- Prefer checking `openclaw cron runs --id <jobId>` for run outcomes after trigger.
-- Keep reminder handling non-blocking; if execution fails, retry once and inspect gateway logs/status.
+Investigate host TLS interception/firewall/ISP behavior, or switch to webmail browser automation / another mail transport path. Rotate the exposed QQ SMTP auth code after setup changes.
 
 ### Metadata
-- Reproducible: unknown
-- Related Files: .learnings/ERRORS.md
+- Reproducible: yes
+- Related Files: scripts/send_arwen_morning_email.py, scripts/test_send_mail.ps1, .openclaw/private/arwen_mail_config.json
 
 ---
